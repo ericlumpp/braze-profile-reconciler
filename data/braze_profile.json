@@ -1,0 +1,42 @@
+{
+    "users": [
+        {
+            "created_at": "2026-10-28T16:42:26.515Z",
+            "external_id": "1234-asdf-1234-example",
+            "first_name": "Harwin",
+            "last_name": "Strong",
+            "random_bucket": 2241,
+            "email": "harwin.strong@example.com",
+            "custom_attributes": {
+                "home_country_code": "US",
+                "weight_loss_mode": "lose",
+                "app_experience_version_2026": false,
+                "chat_opt_in": "",
+                "email_opt_in": "",
+                "preference_center_campaigns": "",
+                "preference_center_update_date": "2026-10-28T00:00:00.000Z",
+                "push_opt_in": "",
+                "sms_opt_in": "",
+                "preference_center_url": "//www.example.com/us/en/account/preferences/update?email=1234-asdf-1234-example",
+                "email_tracking_opt_in": true,
+                "membership": "Registered",
+                "covered_entity": "false",
+                "entitlement": ""
+            },
+            "custom_events": [
+                {
+                    "name": "Recurly New Account",
+                    "first": "2026-10-28T16:19:18.000Z",
+                    "last": "2026-10-28T16:19:18.000Z",
+                    "count": 1
+                }
+            ],
+            "created_from": "rest",
+            "language": "en",
+            "total_revenue": 0,
+            "push_subscribe": "subscribed",
+            "email_subscribe": "subscribed"
+        }
+    ],
+    "message": "success"
+}

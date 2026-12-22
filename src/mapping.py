@@ -2,6 +2,7 @@
 GPC_MAP = {
     "email": "email_address",
     "preference_center_update_date": "created_at", # created_at = when the latest line was added; GPC is append-only
+    "preference_center_url": "optout_url"
 }
 
 CORE_MAP = {
