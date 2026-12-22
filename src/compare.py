@@ -5,10 +5,18 @@ def load_json(path):
         data = json.load(f)
     return data
 
+def flatten_braze(braze): 
+    user = braze["users"][0]
+    flat = {**user, **user["custom_attributes"]}
+    flat.pop("custom_attributes")
+    return {k: (None if v == "" else v) for k, v in flat.items()}
+
 if __name__ == "__main__":
-    braze = load_json("braze")
+    braze = flatten_braze(load_json("braze"))
     core = load_json("core")
     gpc = load_json("gpc")
     print(braze)
     print(core)
     print(gpc)
+
+
