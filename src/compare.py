@@ -1,5 +1,6 @@
 import json
 from datetime import datetime
+from mapping import GPC_MAP, CORE_MAP
 
 def load_json(path):
     with open(f"data/{path}_profile.json") as f: #defines the folder structure for the .json formats and paths in to make future calls easier in the same file structure
@@ -17,14 +18,19 @@ def to_epoch(ts):
         return None
     return int(datetime.fromisoformat(ts).timestamp())
 
+def compare(braze, backend, mapping):
+    mismatches = []
+    for braze_attr, backend_field in mapping.items(): 
+        braze_value = braze.get(braze_attr)
+        backend_value = backend.get(backend_field)
+        if braze_value != backend_value:
+            mismatches.append((braze_attr, braze_value, backend_value))
+    return mismatches
+
 if __name__ == "__main__":
     braze = flatten_braze(load_json("braze"))
     core = load_json("core")
     gpc = load_json("gpc")
-    braze["preference_center_update_date"] = to_epoch(braze["preference_center_update_date"])
-    gpc["created_at"] = to_epoch(gpc["created_at"])
-    print(braze)
-    print(core)
-    print(gpc)
-
+    print("Core:", compare(braze, core, CORE_MAP))
+    print("GPC:", compare(braze, gpc, GPC_MAP))
 
