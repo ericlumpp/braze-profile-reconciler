@@ -18,6 +18,8 @@ def to_epoch(ts):
         return None
     return int(datetime.fromisoformat(ts).timestamp())
 
+TOLERANCE = 86400
+
 def compare(braze, backend, mapping):
     mismatches = []
     for braze_attr, backend_field in mapping.items(): 
@@ -27,10 +29,24 @@ def compare(braze, backend, mapping):
             mismatches.append((braze_attr, braze_value, backend_value))
     return mismatches
 
+def within_tolerance(braze_ts, backend_ts):
+    braze_epoch, backend_epoch = to_epoch(braze_ts), to_epoch(backend_ts)
+    if braze_epoch is None or backend_epoch is None:
+        return braze_epoch == backend_epoch
+    return abs(backend_epoch - braze_epoch) <= TOLERANCE
+
+def compare_gpc(braze, gpc):
+    # drop the date mismatch when the two timestamps are less than TOLERANCE seconds apart
+    return [
+        (attr, braze_value, gpc_value)
+        for attr, braze_value, gpc_value in compare(braze, gpc, GPC_MAP)
+        if attr != "preference_center_update_date" or not within_tolerance(braze_value, gpc_value)
+    ]
+
 if __name__ == "__main__":
     braze = flatten_braze(load_json("braze"))
     core = load_json("core")
     gpc = load_json("gpc")
     print("Core:", compare(braze, core, CORE_MAP))
-    print("GPC:", compare(braze, gpc, GPC_MAP))
+    print("GPC:", compare_gpc(braze, gpc))
 
